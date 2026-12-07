@@ -1,0 +1,25 @@
+{
+  "pin_size": [1500, 2250],
+  "title_min": 55,
+  "title_max": 69,
+  "max_hashtags": 3,
+  "description_sentences": 3,
+  "boards": [
+    "Weekly planners and printables",
+    "Budget and savings printables",
+    "Kids routines and visual schedules",
+    "Family calendars and organizers"
+  ],
+  "domains": ["example-marketplace.com", "example-shop.com", "example-books.com"],
+  "restricted_link_domains": {
+    "example-books.com": ["printable", "download", "pdf", "print"]
+  },
+  "personal_patterns": ["\\bjane\\s+doe\\b"],
+  "price_patterns": [
+    ["[$€£]", "currency symbol"],
+    ["\\b\\d+[,.]\\d{2}\\b(?!\\s*(cm|mm|in|x))", "number with decimals (e.g. 9.99)"],
+    ["\\bpric\\w*", "the word 'price'"],
+    ["\\b(sale|discount|coupon)\\b", "promo word"],
+    ["(?<!\\d)(?!100\\s*%)\\d{1,3}\\s*%|\\bpercent\\w*", "percentage (100% scale is allowed)"]
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "daily_cap": 2,
+  "daily_cap_overrides": {"2026-12-24": 1},
+  "min_days_between_same_product": 2,
+  "date_rules": [
+    {"name": "Seasonal set only until Dec 15", "pins": [1, 2], "not_after": "2026-12-15"},
+    {"name": "Never on the launch week days", "pins": [1], "avoid": ["2026-12-01", "2026-12-02"]},
+    {"name": "Pin 3 has one fixed date", "pins": [3], "only_on": ["2026-12-09"]},
+    {"name": "New-year set from Dec 26", "pins": [4, 5], "not_before": "2026-12-26"}
+  ],
+  "extra_allowed_links": {
+    "https://example-shop.com/b/free-sample": "free sample bundle (max 1 pin in 10, needs approval)"
+  }
+}

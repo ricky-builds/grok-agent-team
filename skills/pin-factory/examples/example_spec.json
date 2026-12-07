@@ -1,0 +1,62 @@
+{
+  "defaults": {
+    "out_dir": "out_pins",
+    "layout": "band",
+    "txt": {
+      "board": "Weekly planners and printables",
+      "link": "https://example-shop.com/p/demo-planner"
+    }
+  },
+  "pins": [
+    {
+      "number": 1,
+      "slug": "weekly-planner-band",
+      "layout": "band",
+      "palette": "SAGE",
+      "kicker": "Weekly planner",
+      "headline": "Plan your whole week on a single page",
+      "footer": "A calm, printable layout",
+      "source": {"pdf": "demo_planner.pdf", "page": 1},
+      "txt": {
+        "title": "Weekly planner printable to organise your week on one page",
+        "description": "A simple one-page weekly layout for busy people. Print it, pin it, tick it off. Works for home, school or work. #weeklyplanner #printable",
+        "alt": "A weekly planner page with seven day boxes from Monday to Sunday",
+        "angle": "One-page overview",
+        "keyword": "Weekly planner printable",
+        "date": "2026-01-12"
+      }
+    },
+    {
+      "number": 2,
+      "slug": "habit-tracker-closeup",
+      "layout": "closeup",
+      "palette": "NAVY",
+      "headline": "Build one small habit at a time",
+      "source": {"pdf": "demo_planner.pdf", "page": 2},
+      "txt": {
+        "title": "Habit tracker printable page to build one small habit daily",
+        "description": "Close-up of a habit tracker page with a row for every day. Start with one habit and keep the streak going. Great for a fresh start. #habittracker #planner",
+        "alt": "Close-up of a habit tracker page with a row for every day of the week",
+        "angle": "Close-up detail",
+        "keyword": "Habit tracker printable",
+        "date": "2026-01-14"
+      }
+    },
+    {
+      "number": 3,
+      "slug": "planner-collage",
+      "layout": "collage",
+      "palette": "TERRA",
+      "headline": "Two pages, one calmer week",
+      "sources": [{"pdf": "demo_planner.pdf", "page": 1}, {"pdf": "demo_planner.pdf", "page": 2}],
+      "txt": {
+        "title": "Planner and habit tracker printable set for a calmer week",
+        "description": "A planner page and a habit tracker side by side. Print what you need and leave the rest. Easy to start with a normal home printer. #planner #organisation",
+        "alt": "Two printable pages stacked: a weekly planner and a habit tracker",
+        "angle": "Set overview",
+        "keyword": "Planner and habit tracker",
+        "date": "2026-01-16"
+      }
+    }
+  ]
+}

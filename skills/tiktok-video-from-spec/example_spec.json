@@ -1,0 +1,64 @@
+{
+  "id": "demo01",
+  "name": "demo01_weekly_planner",
+  "seed": 3,
+  "banned": [],
+  "caption": "One page, seven days, zero chaos. Search Weekly Planner Demo Shop on Marketplace. #planner #printable #organization",
+  "scenes": [
+    {
+      "type": "falling",
+      "pdf": "demo_planner.pdf",
+      "pages": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "kicker": "Weekly planner",
+      "h": "Your week on one page",
+      "sub": "real pages, animated in code",
+      "dur": 3.5
+    },
+    {
+      "type": "page",
+      "pdf": "demo_planner.pdf",
+      "page": 1,
+      "zoom": [
+        1.15,
+        1.0
+      ],
+      "kicker": "Step 1",
+      "h": "Write your days",
+      "highlights": [
+        [
+          60,
+          130,
+          552,
+          200
+        ],
+        [
+          60,
+          220,
+          552,
+          290
+        ]
+      ],
+      "dur": 4.5
+    },
+    {
+      "type": "page",
+      "pdf": "demo_planner.pdf",
+      "page": 2,
+      "zoom": [
+        1.12,
+        1.0
+      ],
+      "kicker": "Step 2",
+      "h": "Track one habit",
+      "dur": 4.5
+    }
+  ],
+  "loop": {
+    "dur": 1.5
+  }
+}

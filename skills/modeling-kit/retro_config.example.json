@@ -1,0 +1,9 @@
+{
+  "video_csv": "data/video_tracking.csv",
+  "video_dir": "data/video",
+  "channels": {
+    "Pinterest": "data/pinterest_metrics.csv",
+    "Marketplace": "data/marketplace_sales.csv",
+    "KDP": "data/kdp_royalties.csv"
+  }
+}

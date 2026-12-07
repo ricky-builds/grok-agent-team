@@ -1,0 +1,18 @@
+[project]
+name = "grok-agent-team"
+version = "0.1.0"
+description = "A multi-agent team built on Grok Bot: coordination protocol, routines, templates and the skills (scripts) the agents reuse."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+ignore = ["E702", "E701", "E741", "B008", "B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

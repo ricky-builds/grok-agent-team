@@ -1,0 +1,10 @@
+{
+  "video_dir": "video",
+  "caption_dir": "caption",
+  "listings_csv": "listings.csv",
+  "brand": "Demo Shop",
+  "forbidden_patterns": ["\\bjane\\s+doe\\b"],
+  "wheres": {"marketplace+store": "Marketplace and Store", "marketplace": "Marketplace", "books": "Books"},
+  "books_domain": "example-books.com",
+  "marketplace_domain": "example-marketplace.com"
+}
