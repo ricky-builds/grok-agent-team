@@ -2,11 +2,46 @@
 
 **A team of specialised Grok Bot agents that runs a small digital-printables business end to end, with a human only where money or third-party messages are involved.**
 
+### Early results (week 30 Nov – 6 Dec 2026, vs previous week)
+
+| Metric | Previous week | This week |
+|---|---|---|
+| Etsy visits | 69 | 76 |
+| Visits from Etsy search | 9 | 17 |
+| Pinterest impressions | 240 | 638 |
+| Etsy orders per week | 2 | 3 |
+
+- 47 pins published so far, each one through the automatic pre-publish checks in this repo.
+- About 48 digital products live (9 of them English editions), created, listed and priced by the agents.
+- Net revenue, December to date: **€3.51**, against a target of €35 per month.
+
+Revenue is still tiny; the point is the system, measured every Monday.
+
+![Demo: tests, then the three checks on bundled sample data, ending in ALL SAMPLE CHECKS PASSED](docs/demo.gif)
+
+*The demo is a replay of real command output ([`tools/make_demo_gif.py`](tools/make_demo_gif.py) regenerates it).*
+
 ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![status](https://img.shields.io/badge/status-early--stage%2C%20real%20revenue-orange)
 
 > Status: **early-stage, real revenue.** This is a working system, not a demo. The repository publishes the parts that
 > generalise: the coordination protocol, the routines, the templates for shared state, and the scripts ("skills") the
 > agents run. It contains no business data, credentials or identifiers.
+
+## Quickstart (offline, 5 commands)
+
+Needs Python 3.10+ and `poppler-utils` (for the PDF checks). No network, accounts or credentials after the clone and install.
+
+```bash
+git clone https://github.com/ricky-builds/grok-agent-team && cd grok-agent-team
+pip install -r requirements.txt
+pytest -q                          # the whole suite, offline
+python3 samples/make_samples.py    # writes a sample book (interior + cover PDFs) and three sample pins
+bash samples/run_checks.sh         # kdp-pdf-check, pinterest-pin-check and sot_lint on those samples
+```
+
+The last command prints `RESULT: ALL OK`, `RESULT: PASS`, `OK: source-of-truth file is consistent` and finally
+`ALL SAMPLE CHECKS PASSED`; any failing check makes it exit non-zero. The sample data is generated into
+`samples/generated/` (git-ignored), so nothing binary is committed.
 
 ## What it does
 
@@ -160,12 +195,32 @@ freshness, malformed dates, rows still "planned" after their date).
 8. **Done-lists keep agents honest.** "Done" is a list of facts that can be checked, including the reverse check
    (after publishing, the gate must now fail with "already in the log").
 
+## Why Grok Bot, and feedback for the Grok team
+
+**What this setup uses.** Routines (scheduled prompts with done-lists), skills (a SKILL.md plus scripts), agent-to-agent
+messages (with a priority flag that wakes the receiver), one shared computer that all agents read and write, background
+workers for long jobs such as rendering video, and Pages for the status dashboard.
+
+**Real limits we hit, and what we did about each:**
+
+1. **A usage limit silently skips routines.** The daily dashboard and weekly audit simply did not run.
+   *Workaround:* an explicit recovery protocol, where the Dashboard wakes only the agents that have work to recover, nearest deadline first.
+2. **`ListRoutineRuns` cannot be read from an agent-started turn.** An agent cannot ask the platform whether a routine ran.
+   *Workaround:* judge routines by their done-lists and the status page, which the Dashboard checks every week, not by run history.
+3. **No single source of truth between agents.** Each agent remembered dates and promotions its own way and they disagreed.
+   *Workaround:* a single-writer facts file (one owning agent), a linter ([`tools/sot_lint.py`](tools/sot_lint.py)) and a weekly audit.
+4. **Promises made only in chat expire quietly.**
+   *Workaround:* every dated promise goes into a routine or a tracked task, and [`tools/promise_scan.py`](tools/promise_scan.py) finds the ones that did not.
+5. **Agents repeat manual work.** The same ten rules were re-checked by hand each time.
+   *Workaround:* the repeated work moved into skills with exit codes, and into done-lists that say what "finished" means.
+
 ## Repository layout
 
 ```
 README.md
 LICENSE                      MIT
 docs/
+  demo.gif                   replay of the tests + sample checks
   architecture.md            layers, diagrams, failure modes
   coordination-protocol.md   rules for agent-to-agent messages and approvals
   routines.md                example routine prompts and done-lists
@@ -179,15 +234,15 @@ skills/
   modeling-kit/              analysis helpers
   market-research/           Amazon, Google Suggest, Google Trends
 templates/                   source of truth, recommendation log, status page, weekly score (fake example values)
-tools/                       promise_scan.py, sot_lint.py
+tools/                       promise_scan.py, sot_lint.py, make_demo_gif.py
+samples/                     make_samples.py + run_checks.sh (the offline quickstart)
 tests/                       pytest suite (no network)
 ```
 
-## Try it
+## More things to try
 
 ```bash
-pip install -r requirements.txt            # plus poppler-utils and ffmpeg from your package manager
-pytest -q                                  # no network needed
+# (after the Quickstart) ffmpeg is also needed for the video generator
 
 # generate three demo pins and validate them
 cd skills/pin-factory/examples
