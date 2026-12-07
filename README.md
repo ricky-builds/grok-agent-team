@@ -13,8 +13,8 @@
 The agents operate an Italian micro-business that sells **digital printables** (planners, calendars, games) on
 online marketplaces and **print-on-demand books** on Amazon KDP, and they promote it with short-form video and
 Pinterest. Each agent owns one job: listings and pricing, book publishing, video, pin graphics, research, customer
-messages, revenue reporting, a strategic calendar, and a dashboard that audits the others. A few personal agents
-(fitness, skincare, deal watching, messaging) run on the same pattern.
+messages, revenue reporting, a strategic calendar, and a dashboard that audits the others.
+The full setup runs 15 agents; the 10 that run the business are documented here.
 
 What is interesting here is not any single prompt. It is the **operating system around the agents**:
 
@@ -50,7 +50,6 @@ flowchart TB
   Calendar["Calendar<br/>strategic calendar"]
   Analyst["Analyst<br/>pattern analysis"]
   Dashboard["Dashboard<br/>12:00 daily, Sunday audit"]
-  Inbox["Inbox triage<br/>drafts only"]
   Skills[["Skills library<br/>scripts + SKILL.md"]]
 
   Biz -- "news, same day" --> Calendar
@@ -63,7 +62,6 @@ flowchart TB
   Dashboard -- "writes" --> STAT
   Biz -- "needs approval" --> Owner
   Dashboard -- "escalation, new or urgent only" --> Owner
-  Inbox -- "proposed replies" --> Owner
   Owner -- "decisions" --> Biz
   Biz -. "use" .-> Skills
   Analyst -. "use" .-> Skills
@@ -85,11 +83,6 @@ More detail, the pin pipeline and the approval sequence: [docs/architecture.md](
 | **Finance** | One unified revenue report across channels | Real sources only; `n/a` when a figure is missing |
 | **Calendar** | Strategic calendar; **sole editor** of the source-of-truth file | Everybody else sends it news |
 | **Dashboard** | Daily status page (12:00); weekly Sunday audit for drift, broken rules, unkept promises, and a weekly growth score per agent | Wakes other agents after a usage block |
-| **Inbox triage** | Sorts mail and proposes replies | Drafts only; sends nothing without an explicit "send" |
-| **Fitness** | Personal training agent | Personal; same protocol |
-| **Skincare** | Personal skincare agent | Personal; same protocol |
-| **Deal hunter** | Price watching | Personal; same protocol |
-| **Messaging triage** | Messaging-app triage | Personal; currently paused |
 
 ## Coordination protocol
 
@@ -115,7 +108,6 @@ Important routines end with a **3-5 point done-list** that can be verified from 
 | Daily status page | Dashboard | 12:00 | expired dated promises are listed per agent |
 | Weekly audit + growth score | Dashboard | Sunday 19:00 | score table written with `n/a` where data is missing |
 | Weekly revenue report | Finance | Monday 09:00 | one row per channel with date and source |
-| Inbox triage | Inbox triage | weekdays 08:00 | nothing was sent |
 | Ads checkpoints | Listings | approved dates only | continue only if return on ad spend >= 2, proposed to the owner |
 
 ## Skills catalog

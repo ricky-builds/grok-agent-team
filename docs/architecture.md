@@ -41,9 +41,7 @@ flowchart TB
   Calendar["Calendar<br/>strategic calendar"]
   Analyst["Analyst<br/>pattern analysis"]
   Dashboard["Dashboard<br/>12:00 daily, Sunday audit"]
-  Inbox["Inbox triage<br/>drafts only"]
   Skills[["Skills library<br/>scripts + SKILL.md"]]
-  Personal["Personal agents<br/>fitness, skincare, deals, messaging"]
 
   Biz -- "news, same day" --> Calendar
   Calendar -- "writes" --> SOT
@@ -56,11 +54,9 @@ flowchart TB
   Dashboard -- "recovery after usage block" --> Biz
   Biz -- "needs approval" --> Owner
   Dashboard -- "escalation, new or urgent only" --> Owner
-  Inbox -- "proposed replies" --> Owner
   Owner -- "decisions" --> Biz
   Biz -. "use" .-> Skills
   Analyst -. "use" .-> Skills
-  Personal --- Owner
 ```
 
 ## Data flow: from product to pin

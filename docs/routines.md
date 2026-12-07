@@ -16,7 +16,6 @@ Rules for every routine:
 | Daily status page | Dashboard | every day, 12:00 |
 | Weekly audit and growth score | Dashboard | Sundays, 19:00 (starts 18:55) |
 | Weekly revenue report | Finance | Mondays, 09:00 |
-| Inbox triage | Inbox triage | weekdays, 08:00 (Monday includes the weekend) |
 | Ads checkpoints | Listings | on the approved dates only |
 | Usage-limit recovery | Dashboard | when usage renews |
 
@@ -73,21 +72,7 @@ Rules for every routine:
 - [ ] unreadable channels marked `n/a` with the reason
 - [ ] report sent; summary sent to the Dashboard (normal priority)
 
-## 4. Inbox triage (weekdays, 08:00)
-
-**Prompt (example)**
-
-> Read new mail since the last run (the weekend on Mondays). Classify: needs the owner, can wait, noise. Show the owner
-> the important items and proposed replies in chat. **Draft only: never send, and never create drafts in the mailbox,
-> unless the owner replies "send".**
-
-**Done-list**
-
-- [ ] new mail classified; important items shown in chat
-- [ ] a proposed reply exists for every item that needs one
-- [ ] nothing was sent
-
-## 5. Ads checkpoints (Listings, approved dates only)
+## 4. Ads checkpoints (Listings, approved dates only)
 
 The owner approves a small, measurable daily ad budget, on a named set of listings, for a fixed window.
 
@@ -103,7 +88,7 @@ The owner approves a small, measurable daily ad budget, on a named set of listin
 - [ ] first checkpoint: ads stopped if no orders
 - [ ] second checkpoint: continuation proposed to the owner only if return on ad spend >= 2, otherwise stopped
 
-## 6. Usage-limit recovery (Dashboard, when usage renews)
+## 5. Usage-limit recovery (Dashboard, when usage renews)
 
 **Prompt (example)**
 
