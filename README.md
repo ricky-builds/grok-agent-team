@@ -2,20 +2,20 @@
 
 **A team of specialised Grok Bot agents that runs a small digital-printables business end to end, with a human only where money or third-party messages are involved.**
 
-### Early results (week 30 Nov – 6 Dec 2026, vs previous week)
+### Early results (week 7 – 13 Dec 2026, vs previous week)
 
 | Metric | Previous week | This week |
 |---|---|---|
-| Etsy visits | 69 | 76 |
-| Visits from Etsy search | 9 | 17 |
-| Pinterest impressions | 240 | 638 |
-| Etsy orders per week | 2 | 3 |
+| Etsy visits | 76 | 90 |
+| Visits from Etsy search | 17 | 11 |
+| Pinterest impressions | 651 (revised) | 578 |
+| Etsy orders per week | 3 | 0 |
 
 - 47 pins published so far, each one through the automatic pre-publish checks in this repo.
 - About 48 digital products live (9 of them English editions), created, listed and priced by the agents.
-- Net revenue, December to date: **€3.51**, against a target of €35 per month.
+- Net result, December to date: **-€9.59** (includes a one-off €11.22 platform subscription; without it +€1.63, on €13.78 of sales), against a target of €35 per month.
 
-Revenue is still tiny; the point is the system, measured every Monday.
+Visits grew but search visits and orders fell this week; the agents now target the products with visits and zero orders. Revenue is still tiny; the point is the system, measured every Monday.
 
 ![Demo: tests, then the three checks on bundled sample data, ending in ALL SAMPLE CHECKS PASSED](docs/demo.gif)
 
